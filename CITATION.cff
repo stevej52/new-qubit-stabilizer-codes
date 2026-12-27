@@ -5,7 +5,15 @@ type: dataset
 authors:
   - family-names: Johnson
     given-names: Steven Joseph
-version: "1.0"
-date-released: "2026-12-26"
+version: "1.0.1"
+date-released: "2026-12-27"
 license: CC-BY-4.0
 repository-code: "https://github.com/stevej52/new-qubit-stabilizer-codes"
+abstract: "Twenty-two qubit stabilizer codes [[n,k,d]], with n from 31 to 97, whose minimum distance is one more than the lower bound listed for the same n and k in the table of best-known qubit codes at codetables.de (as downloaded on 24 December 2026). Ten are separate constructions and twelve follow from those by standard steps. Each code is given as a list of stabilizer generators, with a witness of weight d and SHA-256 checksums, together with a short Python program (verify.py) that proves each distance from the file alone. To the author's knowledge none of these parameters had been published before; corrections are welcome through the repository's issues."
+keywords:
+  - quantum error correction
+  - stabilizer codes
+  - qubit codes
+  - minimum distance
+  - best-known codes
+  - code tables

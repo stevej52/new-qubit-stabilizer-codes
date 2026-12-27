@@ -1,7 +1,7 @@
 # 22 qubit stabilizer codes above the lower bounds of the public table
 
 **Author:** Steven Joseph Johnson  
-**Version:** 1.0, 26 December 2026
+**Version:** 1.0.1, 27 December 2026
 
 ## What this is
 
@@ -113,4 +113,10 @@ them, including in tables of best-known codes, with credit to the author.
 ## How to cite
 
 Steven Joseph Johnson, *22 qubit stabilizer codes above the lower bounds of the public table*,
-version 1.0, 26 December 2026. https://github.com/stevej52/new-qubit-stabilizer-codes
+version 1.0.1, 27 December 2026. https://github.com/stevej52/new-qubit-stabilizer-codes
+
+## Versions
+
+- **1.0.1** (27 December 2026): adds a description and keywords to `CITATION.cff`, for the archive
+  copy. No code file changed, and `codes.csv` and `verify.py` are the same as in 1.0.
+- **1.0** (27 December 2026, 00:02 UTC; 26 December in US Pacific time): first release.
