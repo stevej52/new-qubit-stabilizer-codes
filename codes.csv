@@ -1,23 +1,23 @@
 n,k,d,table_lower,table_upper,file,sha256,min_weight_count,kind,witness
 31,10,7,6,8,codes/code_31_10_7.txt,4ac541714e810edb0a836197e6a1e7788fba31741946178e83ecc2c9e4723bb1,2697,"follows from [[32,9,8]] (pure code: one qubit removed, one logical qubit gained)",X0 Y4 Y14 X17 Z21 X24 Z27
-32,9,8,7,9,codes/code_32_9_8.txt,af4681291bbc964f072886d2987b491e186bd2a54a467601d00accf1ee37c127,10788,new: algebraic construction,X0 X1 Y5 Y15 X18 Z22 X25 Z28
+32,9,8,7,9,codes/code_32_9_8.txt,af4681291bbc964f072886d2987b491e186bd2a54a467601d00accf1ee37c127,10788,base code: algebraic construction,X0 X1 Y5 Y15 X18 Z22 X25 Z28
 33,9,8,7,9,codes/code_33_9_8.txt,1d0780e36457ff223d119a0d8b8d04a1d8791264ec7bd0ebfa9e2980167004f9,10788,"follows from [[32,9,8]] (one fixed qubit added)",X0 X1 Y5 Y15 X18 Z22 X25 Z28
 34,9,8,7,10,codes/code_34_9_8.txt,4d39a7db3bac8135be65b2e5ddb9ad0d60466a928df628e49fcfc61806ee9e7e,10788,"follows from [[32,9,8]] (two fixed qubits added)",X0 X1 Y5 Y15 X18 Z22 X25 Z28
-39,0,12,11,14,codes/code_39_0_12.txt,4741bb9a8a07a1958bd046d3d0ab834a80ece8b643a2e227f2b37396ea78aadc,5529,new: graph state (two 19-cycles and a hub),X0 X1 Z2 X5 Z6 Z11 Y19 Z21 Z24 Z27 X32 Y37
-48,29,6,5,6,codes/code_48_29_6.txt,9f4becd89f437d4718bee86df064406e860c161cc79b587a9e36bb36a9ce5979,31720,new: algebraic construction,X0 X1 X2 X4 X18 X21
-62,31,8,7,10,codes/code_62_31_8.txt,4c1206bec8ab9dcbde2e58f320e0625e1df7d99a1c43cc078029e703932cda0a,12927,new: additive cyclic code,X0 X1 Z4 Y26 X31 X32 Z35 Y57
-63,32,8,7,10,codes/code_63_32_8.txt,6d29a9a7353d64a9fd50138b67f16d221f0cee5b62e3b3d5d037ce9dd4dbb88f,38367,new: additive cyclic code,X0 X1 Z2 Y12 X15 Z42 Z50 X55
-68,46,6,5,7,codes/code_68_46_6.txt,13cd46442938cb5801fde788c5d8251b95bbb1283300df829230476db1ef92bd,56283,new: algebraic construction,X0 X1 Z2 Z3 Y4 Y5
+39,0,12,11,14,codes/code_39_0_12.txt,4741bb9a8a07a1958bd046d3d0ab834a80ece8b643a2e227f2b37396ea78aadc,5529,base code: graph state on 39 vertices (the graph is given in README.md),X0 X1 Z2 X5 Z6 Z11 Y19 Z21 Z24 Z27 X32 Y37
+48,29,6,5,6,codes/code_48_29_6.txt,9f4becd89f437d4718bee86df064406e860c161cc79b587a9e36bb36a9ce5979,31720,base code: algebraic construction,X0 X1 X2 X4 X18 X21
+62,31,8,7,10,codes/code_62_31_8.txt,4c1206bec8ab9dcbde2e58f320e0625e1df7d99a1c43cc078029e703932cda0a,12927,base code: additive cyclic code,X0 X1 Z4 Y26 X31 X32 Z35 Y57
+63,32,8,7,10,codes/code_63_32_8.txt,6d29a9a7353d64a9fd50138b67f16d221f0cee5b62e3b3d5d037ce9dd4dbb88f,38367,base code: additive cyclic code,X0 X1 Z2 Y12 X15 Z42 Z50 X55
+68,46,6,5,7,codes/code_68_46_6.txt,13cd46442938cb5801fde788c5d8251b95bbb1283300df829230476db1ef92bd,56283,base code: algebraic construction,X0 X1 Z2 Z3 Y4 Y5
 72,39,8,7,11,codes/code_72_39_8.txt,475c92e558a4a925532904f11cab0a7ce7fafa713444a494a645e8990d336c1c,35268,"follows from [[72,40,8]] (one check added)",X0 X1 X6 X19 X22 X29 X39 X66
-72,40,8,7,10,codes/code_72_40_8.txt,2709c90b1a06b162233c534896b5ee2e6d488e375989348c8e51d6fab4a3049f,52215,new: algebraic construction,X0 X1 X6 X19 X22 X29 X39 X66
+72,40,8,7,10,codes/code_72_40_8.txt,2709c90b1a06b162233c534896b5ee2e6d488e375989348c8e51d6fab4a3049f,52215,base code: algebraic construction,X0 X1 X6 X19 X22 X29 X39 X66
 73,40,8,7,11,codes/code_73_40_8.txt,1467453982fa0d275b7b29169b71c5577160c1410bafb52b9c0b6b8f8f5df1f6,52215,"follows from [[72,40,8]] (one fixed qubit added)",X0 X1 X6 X19 X22 X29 X39 X66
 80,47,8,7,11,codes/code_80_47_8.txt,6d357271f606dc14eba3bae2eff0aabc1debdb73de7b47941d3c60d78c51c850,90281,"follows from [[80,48,8]] (one check added)",X0 X1 X34 X38 X52 X54 X69 X74
-80,48,8,7,10,codes/code_80_48_8.txt,3d9d41759f8a4335baadf32915c55c9b468fe564a3340d4f9a496b1f040dc45d,128322,new: algebraic construction,X0 X1 X34 X38 X52 X54 X69 X74
+80,48,8,7,10,codes/code_80_48_8.txt,3d9d41759f8a4335baadf32915c55c9b468fe564a3340d4f9a496b1f040dc45d,128322,base code: algebraic construction,X0 X1 X34 X38 X52 X54 X69 X74
 81,47,8,7,11,codes/code_81_47_8.txt,c1c0cfdec22a5503ec18ce510fae78746fd236d50964e1b13a1407568cf5964b,90281,"follows from [[80,48,8]] (one check and one fixed qubit added)",X0 X1 X34 X38 X52 X54 X69 X74
 81,48,8,7,11,codes/code_81_48_8.txt,953b750eba1a70f5a9ffd3a3a74c374acf5d8f0e0a2ca2854aec8a8993698b79,128322,"follows from [[80,48,8]] (one fixed qubit added)",X0 X1 X34 X38 X52 X54 X69 X74
 93,57,8,7,12,codes/code_93_57_8.txt,9cc5c00aba8d99c3d4ecdd65293ec693c45fb30952348ff5244c004d5a0597aa,11997,"separately found additive cyclic code; the parameters also follow from [[93,58,8]] (one check added)",X0 X1 Z8 Y14 Z20 Y40 Y43 Z66
-93,58,8,7,11,codes/code_93_58_8.txt,af23fb057d332d81a8a78071ff7e3145eb1680ac2cbe0985211fa632d2899800,22320,new: additive cyclic code,X0 X1 Z3 Z6 Y21 Z23 Y67 Y85
+93,58,8,7,11,codes/code_93_58_8.txt,af23fb057d332d81a8a78071ff7e3145eb1680ac2cbe0985211fa632d2899800,22320,base code: additive cyclic code,X0 X1 Z3 Z6 Y21 Z23 Y67 Y85
 96,61,8,7,11,codes/code_96_61_8.txt,9800221df1772e3bbf37ac0cf36c6fec16209a091c690df3bae3248afcc1a664,273036,"separately built matrix; the parameters also follow from [[96,62,8]] (one check added)",X0 X1 X17 X20 X22 X27 X49 X56
-96,62,8,7,10,codes/code_96_62_8.txt,4f42bba92fdd4907db4d660f8e66e2d87b2c1ade81e42e0cde79cb03f25b5c41,291372,new: algebraic construction,X0 X1 X22 X23 X42 X43 X60 X61
-97,61,8,7,11,codes/code_97_61_8.txt,ae499beb4bf81ef2f0de0680c1a83b5b3b6b980d078e706965acb907f3ec1870,273036,"separately built matrix; the parameters also follow from [[96,62,8]] (one check and one fixed qubit added)",X0 X1 X17 X20 X22 X27 X49 X56
+96,62,8,7,10,codes/code_96_62_8.txt,4f42bba92fdd4907db4d660f8e66e2d87b2c1ade81e42e0cde79cb03f25b5c41,291372,base code: algebraic construction,X0 X1 X22 X23 X42 X43 X60 X61
+97,61,8,7,11,codes/code_97_61_8.txt,ae499beb4bf81ef2f0de0680c1a83b5b3b6b980d078e706965acb907f3ec1870,273036,"follows from [[96,61,8]] (one fixed qubit added); the parameters also follow from [[96,62,8]] (one check and one fixed qubit added)",X0 X1 X17 X20 X22 X27 X49 X56
 97,62,8,7,11,codes/code_97_62_8.txt,0dd0fa61a229029e92e368814b1a0ef25fb41d0dc89a9b0cfd8c93d81e2e4af2,291372,"follows from [[96,62,8]] (one fixed qubit added)",X0 X1 X22 X23 X42 X43 X60 X61
