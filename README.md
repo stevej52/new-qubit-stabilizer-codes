@@ -9,8 +9,8 @@ it always leads to the newest). Version 1.0.1 alone: [10.5281/zenodo.25672023](h
 
 **1.0.3 (29 December 2026): text only.** No code file changed, and `codes.csv`, `verify.py` and the 22
 parameter sets are the same as in 1.0.2. A review of the released codes against earlier public work found no
-earlier code at the same or better parameters, so no claim had to be withdrawn. The changes add precision and
-credit:
+earlier code at the same or better parameters, so no statement about the codes had to be withdrawn. The
+changes add precision and credit:
 
 - The steps from a base code to its relatives are now named exactly. They are parts (a), (b) and (c) of
   Theorem 6 of Calderbank, Rains, Shor and Sloane, and the section [How the relatives follow](#how-the-relatives-follow)
@@ -23,6 +23,9 @@ credit:
   Matsumoto used for `[[68,46,6]]`, the graph-code correspondence for `[[39,0,12]]` and the additive cyclic
   codes of Calderbank, Rains, Shor and Sloane.
 - [How they were found and checked](#how-they-were-found-and-checked) now says which AI system did what.
+- The statement on priority now reads: "No claim of publication priority is made." The earlier wording,
+  which allowed priority from the date of the first release, is withdrawn. Chen (1991) is listed as read
+  only as an abstract.
 - `CITATION.cff`: version, date and abstract. `SHA256SUMS.txt`: new digests for `README.md` and
   `CITATION.cff`.
 
@@ -55,8 +58,8 @@ lower bound was found that reaches any of these 22 parameter sets for qubit stab
 
 AI assistants did most of the searching and most of the reading of the sources. Coverage is
 incomplete, above all for articles behind paywalls and for files that search engines do not index.
-No general claim of optimality is made, and no claim of priority beyond the date of the first
-release (27 December 2026 UTC).
+Read only as an abstract: C. L. Chen, *Construction of some binary linear codes of minimum distance
+five* (1991). No general claim of optimality is made. No claim of publication priority is made.
 
 Two things a reader should know:
 
@@ -216,13 +219,14 @@ computations and writing were done almost entirely by AI systems, on the author'
   The record does not say which system made each of the twelve relatives' files.
 - Google's Gemini wrote an independent checker from scratch. It agreed on every code. Gemini also
   prepared literature dossiers.
-- Anthropic's Claude rechecked every code with its own programs, wrote `verify.py` and this text, and
-  prepared the release. OpenAI's Codex reviewed the corrected checker of version 1.0.2.
+- Anthropic's Claude (Fable 5.2, as the commits of versions 1.0 to 1.0.2 record) rechecked every code with
+  its own programs, wrote `verify.py` and this text, and prepared the release. OpenAI's Codex reviewed the
+  corrected checker of version 1.0.2.
 - For version 1.0.3, Anthropic's Claude (Opus 5.5) reviewed the earlier public work and OpenAI's Codex reviewed
   the construction credits. Claude (Opus 5.5) checked each change against the cited papers and the code files
   and wrote the new text.
 
-The record does not say which model version of each system did the earlier parts. Every one of the 22
+The record does not say which model versions of OpenAI's Codex and Google's Gemini were used. Every one of the 22
 parameter sets was confirmed by
 exact computation with at least three different programs, one of them `verify.py` in this
 repository. For some of the derived codes, one of those confirmations was made on the parent code
@@ -309,8 +313,8 @@ are welcome.
   joined to all the others. D. Schlingemann and R. F. Werner describe graph codes
   ([arXiv:quant-ph/0012111](https://arxiv.org/abs/quant-ph/0012111)). D. Schlingemann gives the
   checks of a graph code explicitly, with `X` on a vertex and `Z` on its neighbours
-  ([arXiv:quant-ph/0111080](https://arxiv.org/abs/quant-ph/0111080), Theorem IV.1 and
-  Corollary IV.2). L. E. Danielsen and
+  ([arXiv:quant-ph/0111080](https://arxiv.org/abs/quant-ph/0111080), Theorem IV.1, in the case
+  with no input vertices). L. E. Danielsen and
   M. G. Parker describe how self-dual additive codes are represented by graphs, and classify them
   for small lengths ([arXiv:math/0504522](https://arxiv.org/abs/math/0504522)). At 39 qubits,
   M. Grassl and M. Harada found a largest distance of 11 among circulant graphs
