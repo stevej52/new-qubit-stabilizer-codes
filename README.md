@@ -1,9 +1,32 @@
 # 22 qubit stabilizer codes above the lower bounds of the public table
 
 **Author:** Steven Joseph Johnson  
-**Version:** 1.0.2, 27 December 2026  
+**Version:** 1.0.3, 29 December 2026  
 **DOI:** [10.5281/zenodo.25672022](https://doi.org/10.5281/zenodo.25672022) (all versions, archived at Zenodo;
 it always leads to the newest). Version 1.0.1 alone: [10.5281/zenodo.25672023](https://doi.org/10.5281/zenodo.25672023)
+
+## Changes in this version
+
+**1.0.3 (29 December 2026): text only.** No code file changed, and `codes.csv`, `verify.py` and the 22
+parameter sets are the same as in 1.0.2. A review of the released codes against earlier public work found no
+earlier code at the same or better parameters, so no claim had to be withdrawn. The changes add precision and
+credit:
+
+- The steps from a base code to its relatives are now named exactly. They are parts (a), (b) and (c) of
+  Theorem 6 of Calderbank, Rains, Shor and Sloane, and the section [How the relatives follow](#how-the-relatives-follow)
+  says which step each row uses.
+- The five added checks at 96 qubits are explained, with the papers on this step ("expurgation").
+- Full reference for the `[[32,10,7]]` of Bierbrauer and Edel, *Quantum twisted codes* (Journal of
+  Combinatorial Designs 8, 2000).
+- Further construction credits in [Earlier work these codes build on](#earlier-work-these-codes-build-on):
+  the original CSS papers, Chen's paper for the `[47,36,5]` code, the exact part of Galindo, Hernando and
+  Matsumoto used for `[[68,46,6]]`, the graph-code correspondence for `[[39,0,12]]` and the additive cyclic
+  codes of Calderbank, Rains, Shor and Sloane.
+- [How they were found and checked](#how-they-were-found-and-checked) now says which AI system did what.
+- `CITATION.cff`: version, date and abstract. `SHA256SUMS.txt`: new digests for `README.md` and
+  `CITATION.cff`.
+
+Earlier versions are listed under [Versions](#versions).
 
 ## What this is
 
@@ -24,6 +47,11 @@ lower bound was found that reaches any of these 22 parameter sets for qubit stab
   the search was widened: selected full texts from arXiv on quantum code constructions, journal and
   conference papers, published tables, machine-readable lists of code parameters, and doctoral
   theses. Some of these could be read only as abstracts or listings.
+- On 28 and 29 December 2026 all 22 were checked again. The sources were the codetables.de cell pages
+  (still at the old lower bounds), the public boards of code improvements (CertBounds, QArena, the QEC
+  Challenge index, VerifyHash, OpenRSI, Edel's tables), Zenodo, GitHub and arXiv. Nothing at the same
+  or better parameters was found. The one near miss, `⟦68,52,6⟧` in arXiv:2612.33468 (20 December 2026),
+  is a code for four-level systems (q = 4), not for qubits.
 
 AI assistants did most of the searching and most of the reading of the sources. Coverage is
 incomplete, above all for articles behind paywalls and for files that search engines do not index.
@@ -85,6 +113,32 @@ are not ten unrelated ideas: they fall into the five groups described under
 | [[96,62,8]] | 7 | 10 | [code_96_62_8.txt](codes/code_96_62_8.txt) | base code: algebraic construction |
 | [[97,61,8]] | 7 | 11 | [code_97_61_8.txt](codes/code_97_61_8.txt) | follows from [[96,61,8]] (one fixed qubit added); the parameters also follow from [[96,62,8]] (one check and one fixed qubit added) |
 | [[97,62,8]] | 7 | 11 | [code_97_62_8.txt](codes/code_97_62_8.txt) | follows from [[96,62,8]] (one fixed qubit added) |
+
+### How the relatives follow
+
+The relatives use three standard steps. They are parts of Theorem 6 of A. R. Calderbank, E. M. Rains,
+P. W. Shor and N. J. A. Sloane, *Quantum error correction via codes over GF(4)*, IEEE Transactions on
+Information Theory 44 (1998), 1369–1387 ([arXiv:quant-ph/9608006](https://arxiv.org/abs/quant-ph/9608006)).
+None of them needs a GF(4)-linear code.
+
+- **Theorem 6(a), one fixed qubit added:** from `[[n,k,d]]` with `k > 0` to `[[n+1,k,d]]`. The new qubit gets
+  a check of weight one, so the new code is impure.
+  - `[[33,9,8]]` uses it once and `[[34,9,8]]` twice, starting from `[[32,9,8]]`.
+  - `[[73,40,8]]`, `[[81,48,8]]` and `[[97,62,8]]` use it once, from `[[72,40,8]]`, `[[80,48,8]]` and
+    `[[96,62,8]]`.
+  - `[[81,47,8]]` and `[[97,61,8]]` use it once, from `[[80,47,8]]` and `[[96,61,8]]`.
+
+  In each of these files, the checks that touch the new qubits act on nothing else, and the other checks span
+  the parent's checks.
+- **Theorem 6(b), one qubit removed from a pure code:** from a pure `[[n,k,d]]` with `n ≥ 2` to
+  `[[n-1,k+1,d-1]]`. `[[31,10,7]]` comes from `[[32,9,8]]` at qubit 0. Put back an `I` at qubit 0 in
+  each of its checks, and every resulting check lies in the span of the 32-qubit checks.
+- **Theorem 6(c), one check added:** from `[[n,k,d]]` with `k > 1`, or `k = 1` and pure, to `[[n,k-1,d]]`.
+  The theorem guarantees only that the distance does not fall.
+  - The files `[[72,39,8]]` and `[[80,47,8]]` contain the checks of `[[72,40,8]]` and `[[80,48,8]]`, plus one
+    more.
+  - For `[[93,57,8]]` and `[[96,61,8]]` the step explains only the parameters. These two matrices were built
+    separately and do not contain the checks of `[[93,58,8]]` or `[[96,62,8]]` as stored.
 
 `[[48,29,6]]` meets the upper bound given in the table. With that bound, 6 is the best possible
 distance for 48 qubits and 29 logical qubits.
@@ -155,8 +209,21 @@ tool is installed, run `sha256sum -c SHA256SUMS.txt` in the release folder.
 
 ## How they were found and checked
 
-The codes were found by computer searches run on the author's own computers with AI coding
-assistants, under the author's direction. Every one of the 22 parameter sets was then confirmed by
+Steven Joseph Johnson is the publisher and directed the work. The ideas, constructions, programs,
+computations and writing were done almost entirely by AI systems, on the author's own computers:
+
+- OpenAI's Codex proposed the constructions, wrote the search programs and found the ten base codes.
+  The record does not say which system made each of the twelve relatives' files.
+- Google's Gemini wrote an independent checker from scratch. It agreed on every code. Gemini also
+  prepared literature dossiers.
+- Anthropic's Claude rechecked every code with its own programs, wrote `verify.py` and this text, and
+  prepared the release. OpenAI's Codex reviewed the corrected checker of version 1.0.2.
+- For version 1.0.3, Anthropic's Claude (Opus 5.5) reviewed the earlier public work and OpenAI's Codex reviewed
+  the construction credits. Claude (Opus 5.5) checked each change against the cited papers and the code files
+  and wrote the new text.
+
+The record does not say which model version of each system did the earlier parts. Every one of the 22
+parameter sets was confirmed by
 exact computation with at least three different programs, one of them `verify.py` in this
 repository. For some of the derived codes, one of those confirmations was made on the parent code
 together with the step that leads from it. The 22 files here are byte for byte the files that came
@@ -180,20 +247,28 @@ are welcome.
   For the setting of additive codes, and for the steps used here to obtain the other three
   parameter sets, see A. R. Calderbank, E. M. Rains, P. W. Shor and N. J. A. Sloane, *Quantum error
   correction via codes over GF(4)* ([arXiv:quant-ph/9608006](https://arxiv.org/abs/quant-ph/9608006),
-  Theorems 2 and 6). The closest earlier codes found are `[[32,8,8]]`, with one logical qubit fewer
-  (M. F. Ezerman, M. Grassl, S. Ling, F. Özbudak and B. Özkaya,
-  [arXiv:2405.15057](https://arxiv.org/abs/2405.15057), Table III), and `[[32,10,7]]` (J. Bierbrauer
-  and Y. Edel, *Quantum twisted codes*).
+  Theorem 2, and Theorem 6(b) for `[[31,10,7]]` and 6(a) for `[[33,9,8]]` and `[[34,9,8]]`). The closest
+  earlier codes found are `[[32,8,8]]`, with one logical qubit fewer (M. F. Ezerman, M. Grassl, S. Ling,
+  F. Özbudak and B. Özkaya, [arXiv:2405.15057](https://arxiv.org/abs/2405.15057), Table III), and
+  `[[32,10,7]]` (J. Bierbrauer and Y. Edel, *Quantum twisted codes*, Journal of Combinatorial Designs 8
+  (2000), 174–188, DOI `10.1002/(SICI)1520-6610(2000)8:3<174::AID-JCD3>3.0.CO;2-T`, the example just
+  before Theorem 9; the authors' copy is at
+  [yvesedel.de](https://www.yvesedel.de/Papers/QTBCH.pdf)). We found no earlier source for the
+  coupling used in `[[32,9,8]]`.
 - **`[[48,29,6]]` and `[[68,46,6]]`.** Both are related to Steane's enlargement of CSS codes
   (A. M. Steane, [arXiv:quant-ph/9802061](https://arxiv.org/abs/quant-ph/9802061)) and its later
   generalisations. `[[68,46,6]]` realizes the case without entanglement of the enlargement theorem
   of C. Galindo, F. Hernando and R. Matsumoto
-  ([arXiv:2303.03079](https://arxiv.org/abs/2303.03079)), with a nested pair of binary codes
+  ([arXiv:2303.03079](https://arxiv.org/abs/2303.03079), Definition 5 and Theorem 6, over the binary
+  field and with no entanglement used), with a nested pair of binary codes
   `[68,54,6]` and `[68,60,4]` for which we have not found an earlier publication. A computer search
   through the public classical codes we could identify as candidates did not produce such a pair;
   that search does not cover every possible code. `[[48,29,6]]` couples three orderings of the
   coordinates of the dual of a binary `[48,36,6]` code: the `[47,36,5]` code that codetables.de
-  credits to C. L. Chen (1991), with a parity bit added. We have not found an earlier publication
+  credits to C. L. Chen (*Construction of some binary linear codes of minimum distance five*, IEEE
+  Transactions on Information Theory 37 (1991), 1429–1432;
+  [table entry](https://www.codetables.de/BKLC/BKLC.php?q=2&n=47&k=36)), with a parity bit added.
+  We have not found an earlier publication
   of this coupling. A related recent paper is C. Galindo, F. Hernando and R. Sastriques-Guardiola
   ([arXiv:2612.11065](https://arxiv.org/abs/2612.11065), 7 December 2026).
 - **`[[72,40,8]]`, `[[80,48,8]]`, `[[96,62,8]]` and `[[96,61,8]]`.** The first three check
@@ -201,14 +276,29 @@ are welcome.
   codes (A. M. Steane, [arXiv:quant-ph/9802061](https://arxiv.org/abs/quant-ph/9802061),
   Theorem 1). For these four choices that theorem gives a lower bound of 6 on the distance, and so
   does the refinement by G. Cohen, S. Encheva and S. Litsyn
-  ([arXiv:quant-ph/9812065](https://arxiv.org/abs/quant-ph/9812065), Theorem 2). In the last file,
-  five further `X` checks raise the distance from 7 to 8. Distance 8 is proved for all four files
-  by exhaustive computation. For comparison, L. Lu, R. Yang, Y. Liu, Q. Fu and G. Guo
-  ([arXiv:2607.12242](https://arxiv.org/abs/2607.12242)) report `[[80,41,9]]`, and give
-  constructions that match the earlier `[[96,60,8]]`.
+  ([arXiv:quant-ph/9812065](https://arxiv.org/abs/quant-ph/9812065), Theorem 2). Steane's
+  enlargement builds on the CSS construction of A. R. Calderbank and P. W. Shor
+  ([arXiv:quant-ph/9512032](https://arxiv.org/abs/quant-ph/9512032), Theorem 1) and of A. M. Steane
+  ([arXiv:quant-ph/9601029](https://arxiv.org/abs/quant-ph/9601029)). Distance 8 is proved for all
+  four files by exhaustive computation, not by these theorems. For comparison, L. Lu, R. Yang, Y. Liu,
+  Q. Fu and G. Guo ([arXiv:2607.12242](https://arxiv.org/abs/2607.12242)) report `[[80,41,9]]`, and
+  give constructions that match the earlier `[[96,60,8]]`.
+
+  **The five added checks at 96 qubits.** `[[96,61,8]]` has 35 checks. On their own, the first 30
+  would define a `[[96,66]]` code. Version 1.0.2 gave its distance as 7, a value that was not checked
+  again for this version. Checks 31 to 35 contain only `X` and are independent of the first 30 and of
+  each other. Adding commuting checks is Theorem 6(c) of Calderbank, Rains, Shor and Sloane (above). The
+  step itself only removes logical qubits. The distance rises because every logical operator of weight
+  at most 7 of the 30-check code now either anticommutes with one of the five new checks or has become a
+  product of checks. That is what "distance 8" means for the final file, and `verify.py` proves it. This
+  way of raising the distance by adding checks is called expurgation. See M. J. Gullans, S. Krastanov,
+  D. A. Huse, L. Jiang and S. T. Flammia ([arXiv:2010.09775](https://arxiv.org/abs/2010.09775),
+  Proposition 1) and M. Girard ([arXiv:2611.08744](https://arxiv.org/abs/2611.08744), equation (1)).
 - **`[[62,31,8]]`, `[[63,32,8]]`, `[[93,57,8]]` and `[[93,58,8]]`.** Additive codes that stay the
   same when all qubits are shifted by one place. Additive cyclic codes are described by Calderbank,
-  Rains, Shor and Sloane (above). Related searches use binary quasi-cyclic codes, with the two
+  Rains, Shor and Sloane (above, §5 and Theorem 14). That section assumes an odd length, so it covers
+  63 and 93 but not 62. For all four files, the shift invariance was checked directly on the stored
+  checks. Related searches use binary quasi-cyclic codes, with the two
   halves shifted together. C. Guan, R. Li, L. Lu and Y. Yao gave `[[63,31,8]]` in the first version
   of [arXiv:2112.07137](https://arxiv.org/abs/2112.07137v1) (Remark 2), and C. Guan, R. Li, J. Lv
   and Z. Ma give it again in [arXiv:2212.14225](https://arxiv.org/abs/2212.14225) (Table I). For a
@@ -217,7 +307,10 @@ are welcome.
   cyclic codes, and their distances were found by computation.
 - **`[[39,0,12]]`.** A graph state whose graph has a symmetry of order 19, with one more vertex
   joined to all the others. D. Schlingemann and R. F. Werner describe graph codes
-  ([arXiv:quant-ph/0012111](https://arxiv.org/abs/quant-ph/0012111)). L. E. Danielsen and
+  ([arXiv:quant-ph/0012111](https://arxiv.org/abs/quant-ph/0012111)). D. Schlingemann gives the
+  checks of a graph code explicitly, with `X` on a vertex and `Z` on its neighbours
+  ([arXiv:quant-ph/0111080](https://arxiv.org/abs/quant-ph/0111080), Theorem IV.1 and
+  Corollary IV.2). L. E. Danielsen and
   M. G. Parker describe how self-dual additive codes are represented by graphs, and classify them
   for small lengths ([arXiv:math/0504522](https://arxiv.org/abs/math/0504522)). At 39 qubits,
   M. Grassl and M. Harada found a largest distance of 11 among circulant graphs
@@ -250,11 +343,13 @@ author, link to the licence, and say if you changed anything.
 ## How to cite
 
 Steven Joseph Johnson, *22 qubit stabilizer codes above the lower bounds of the public table*,
-version 1.0.2, 27 December 2026. https://github.com/stevej52/new-qubit-stabilizer-codes (tag
-`v1.0.2`). The [Zenodo DOI](https://doi.org/10.5281/zenodo.25672022) covers all archived versions.
+version 1.0.3, 29 December 2026. https://github.com/stevej52/new-qubit-stabilizer-codes (tag
+`v1.0.3`). The [Zenodo DOI](https://doi.org/10.5281/zenodo.25672022) covers all archived versions.
 
 ## Versions
 
+- **1.0.3** (29 December 2026): text only; see [Changes in this version](#changes-in-this-version). No
+  code file changed, and `codes.csv` and `verify.py` are the same as in 1.0.2.
 - **1.0.2** (27 December 2026): corrections to the checking program and to this text. **No code
   file changed, and the 22 parameter sets are the same.**
   - `verify.py` in versions 1.0 and 1.0.1 could print `CONFIRMED` for a false claim when it was
